@@ -6,7 +6,7 @@ while (again.ToLower() == "a")
     Console.WriteLine("=== TAJNÝ KÓD – LOGIK ===");
 
     // 1. vygenerovat tajný kód
-     int[] secret = new int[4];
+    int[] secret = new int[4];
     Random rnd = new Random();
 
     for (int i = 0; i < 4; i++)
@@ -41,7 +41,47 @@ while (again.ToLower() == "a")
         Console.Write(secret[i]);
     }
     Console.WriteLine();
-    
+
+    // 3. načíst tip od hráče
+    string input;
+    bool valid;
+
+    do
+    {
+        Console.Write("Zadej tip (4 číslice): ");
+        input = Console.ReadLine() ?? "";
+
+        valid = true;
+
+        // 1) kontrola délky
+        if (input.Length != 4)
+        {
+            valid = false;
+        }
+
+        // 2) kontrola, že jsou všechny znaky číslice
+        for (int i = 0; i < input.Length; i++)
+        {
+            if (!char.IsDigit(input[i]))
+            {
+                valid = false;
+            }
+        }
+
+        if (!valid)
+        {
+            Console.WriteLine("Neplatný vstup, zadej přesně 4 číslice.");
+        }
+    }
+    while (!valid);
+
+    int[] guess = new int[4];
+    for (int i = 0; i < 4; i++)
+    {
+        guess[i] = input[i] - '0';
+    }
+
+    Console.WriteLine("Tvůj tip: " + input);
 
     Console.Write("Chcete hrát znovu? (a = ano): ");
     again = Console.ReadLine() ?? "";
