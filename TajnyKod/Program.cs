@@ -43,10 +43,17 @@ while (again.ToLower() == "a")
     // Console.WriteLine();
 
     // 3.-5. hra: opakované hádání
-    int maxAttempts = 10;
+    // výběr obtížnosti: hráč zadá počet pokusů (5 až 15)
+    int maxAttempts;
+    Console.Write("Zadej počet pokusů (5 až 15): ");
+    while (!int.TryParse(Console.ReadLine(), out maxAttempts) || maxAttempts < 5 || maxAttempts > 15)
+    {
+        Console.Write("Neplatné číslo. Zadej počet pokusů (5 až 15): ");
+    }
+
     int attempt = 0;
     bool won = false;
-
+    
     while (attempt < maxAttempts && !won)
     {
         attempt++;
