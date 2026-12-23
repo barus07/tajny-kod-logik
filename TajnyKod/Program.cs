@@ -35,12 +35,12 @@ while (again.ToLower() == "a")
     }
 
     // 2. vypsat ho (zatím na zkoušku)
-    Console.Write("Tajný kód: ");
-    for (int i = 0; i < 4; i++)
-    {
-        Console.Write(secret[i]);
-    }
-    Console.WriteLine();
+    // Console.Write("Tajný kód: ");
+    // for (int i = 0; i < 4; i++)
+    // {
+    //     Console.Write(secret[i]);
+    // }
+    // Console.WriteLine();
 
     // 3.-5. hra: opakované hádání
     int maxAttempts = 10;
@@ -105,7 +105,7 @@ while (again.ToLower() == "a")
             }
         }
 
-        Console.WriteLine("Na správném místě: " + correctPlace);
+
 
         // 5. druhá nápověda: číslice ve kódu, ale na jiném místě
         int common = 0;
@@ -135,7 +135,12 @@ while (again.ToLower() == "a")
         }
 
         int wrongPlace = common - correctPlace;
+
+        Console.ForegroundColor = ConsoleColor.Green;
+        Console.WriteLine("Na správném místě: " + correctPlace);
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("Na jiném místě: " + wrongPlace);
+        Console.ResetColor();
 
         // 6. kontrola výhry
         if (correctPlace == 4)
@@ -148,17 +153,21 @@ while (again.ToLower() == "a")
     if (won)
     {
         Console.WriteLine();
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("Gratuluji, uhodla jsi kód na pokus " + attempt + "!");
+        Console.ResetColor();
     }
     else
     {
         Console.WriteLine();
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.Write("Prohrála jsi. Tajný kód byl: ");
         for (int i = 0; i < 4; i++)
         {
             Console.Write(secret[i]);
         }
         Console.WriteLine();
+        Console.ResetColor();
     }
 
     Console.WriteLine();
