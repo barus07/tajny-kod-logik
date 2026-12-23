@@ -51,9 +51,11 @@ while (again.ToLower() == "a")
         Console.Write("Neplatné číslo. Zadej počet pokusů (5 až 15): ");
     }
 
+    int[,] history = new int[maxAttempts, 6];
+
     int attempt = 0;
     bool won = false;
-    
+
     while (attempt < maxAttempts && !won)
     {
         attempt++;
@@ -148,6 +150,31 @@ while (again.ToLower() == "a")
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("Na jiném místě: " + wrongPlace);
         Console.ResetColor();
+
+        // uložit pokus do historie
+        for (int i = 0; i < 4; i++)
+        {
+            history[attempt - 1, i] = guess[i];
+        }
+        history[attempt - 1, 4] = correctPlace;
+        history[attempt - 1, 5] = wrongPlace;
+
+        // vypsat tabulku dosavadních pokusů
+        Console.WriteLine();
+        Console.WriteLine("Dosavadní pokusy:");
+        Console.WriteLine("Pokus\tTip\tSprávně\tJinde");
+
+        for (int row = 0; row < attempt; row++)
+        {
+            Console.Write((row + 1) + "\t");
+
+            for (int col = 0; col < 4; col++)
+            {
+                Console.Write(history[row, col]);
+            }
+
+            Console.WriteLine("\t" + history[row, 4] + "\t" + history[row, 5]);
+        }
 
         // 6. kontrola výhry
         if (correctPlace == 4)
