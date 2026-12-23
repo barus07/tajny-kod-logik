@@ -3,7 +3,7 @@
 while (again.ToLower() == "a")
 {
     Console.Clear();
-    Console.WriteLine("=== TAJNÝ KÓD – LOGIK ===");
+    Console.WriteLine("=== TAJNÝ KÓD - LOGIK ===");
 
     // 1. vygenerovat tajný kód
     int[] secret = new int[4];
@@ -42,47 +42,126 @@ while (again.ToLower() == "a")
     }
     Console.WriteLine();
 
-    // 3. načíst tip od hráče
-    string input;
-    bool valid;
+    // 3.-5. hra: opakované hádání
+    int maxAttempts = 10;
+    int attempt = 0;
+    bool won = false;
 
-    do
+    while (attempt < maxAttempts && !won)
     {
-        Console.Write("Zadej tip (4 číslice): ");
-        input = Console.ReadLine() ?? "";
+        attempt++;
+        Console.WriteLine();
+        Console.WriteLine("Pokus " + attempt + " z " + maxAttempts);
 
-        valid = true;
+        // 3. načíst tip od hráče
+        string input;
+        bool valid;
 
-        // 1) kontrola délky
-        if (input.Length != 4)
+        do
         {
-            valid = false;
-        }
+            Console.Write("Zadej tip (4 číslice): ");
+            input = Console.ReadLine() ?? "";
 
-        // 2) kontrola, že jsou všechny znaky číslice
-        for (int i = 0; i < input.Length; i++)
-        {
-            if (!char.IsDigit(input[i]))
+            valid = true;
+
+            // 1) kontrola délky
+            if (input.Length != 4)
             {
                 valid = false;
             }
-        }
 
-        if (!valid)
+            // 2) kontrola, že jsou všechny znaky číslice
+            for (int i = 0; i < input.Length; i++)
+            {
+                if (!char.IsDigit(input[i]))
+                {
+                    valid = false;
+                }
+            }
+
+            if (!valid)
+            {
+                Console.WriteLine("Neplatný vstup, zadej přesně 4 číslice.");
+            }
+        }
+        while (!valid);
+
+        int[] guess = new int[4];
+        for (int i = 0; i < 4; i++)
         {
-            Console.WriteLine("Neplatný vstup, zadej přesně 4 číslice.");
+            guess[i] = input[i] - '0';
+        }
+
+        Console.WriteLine("Tvůj tip: " + input);
+
+        // 4. první nápověda: číslice na správném místě
+        int correctPlace = 0;
+
+        for (int i = 0; i < 4; i++)
+        {
+            if (secret[i] == guess[i])
+            {
+                correctPlace++;
+            }
+        }
+
+        Console.WriteLine("Na správném místě: " + correctPlace);
+
+        // 5. druhá nápověda: číslice ve kódu, ale na jiném místě
+        int common = 0;
+
+        for (int d = 0; d <= 9; d++)
+        {
+            bool inSecret = false;
+            bool inGuess = false;
+
+            for (int i = 0; i < 4; i++)
+            {
+                if (secret[i] == d)
+                {
+                    inSecret = true;
+                }
+
+                if (guess[i] == d)
+                {
+                    inGuess = true;
+                }
+            }
+
+            if (inSecret && inGuess)
+            {
+                common++;
+            }
+        }
+
+        int wrongPlace = common - correctPlace;
+        Console.WriteLine("Na jiném místě: " + wrongPlace);
+
+        // 6. kontrola výhry
+        if (correctPlace == 4)
+        {
+            won = true;
         }
     }
-    while (!valid);
 
-    int[] guess = new int[4];
-    for (int i = 0; i < 4; i++)
+    // 7. vyhodnocení hry
+    if (won)
     {
-        guess[i] = input[i] - '0';
+        Console.WriteLine();
+        Console.WriteLine("Gratuluji, uhodla jsi kód na pokus " + attempt + "!");
+    }
+    else
+    {
+        Console.WriteLine();
+        Console.Write("Prohrála jsi. Tajný kód byl: ");
+        for (int i = 0; i < 4; i++)
+        {
+            Console.Write(secret[i]);
+        }
+        Console.WriteLine();
     }
 
-    Console.WriteLine("Tvůj tip: " + input);
-
+    Console.WriteLine();
     Console.Write("Chcete hrát znovu? (a = ano): ");
     again = Console.ReadLine() ?? "";
 }
